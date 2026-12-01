@@ -1,6 +1,6 @@
 repo: https://github.com/cursor/plugins
 path: pstack/skills/poteto-mode
-commit: c742dd61706fbacc1b95f1a20b7b988cf096ce6c
+commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
 author: Lauren Tan
 license: MIT
 tags: [pstack, workflow]
@@ -30,6 +30,15 @@ merge_guidance: |
   verdict, and its side branches get a verifier and a `land.sh` line.
   Babysit drops the `check` mode (research-mode's Investigation) and `background`, sends each fix
   through a lane and Run step 7, and pushes under the `babysit` grant in Gates.
+  Upstream deleted orchestrate.md, check-plan.mjs and its test; the port keeps all three, since
+  Plan, Run step 1 and the Playbooks list use them. worker.md stays out: the SKILL.md path in each
+  mode-agent prompt carries it, its blocking, no-question and ready-PR rules live in Roles and context,
+  Any ask or pause and Gates, its PR shape in the pr skill, and its bar rules in global/agents/mode-agent.md.
+  Upstream's model routing lands in mode-subagents as Claude Code names: the `hardest tasks` role is
+  retired, `fable` runs only on the user's say-so or after two `opus` xhigh runs failed, and no role
+  runs above `xhigh`. Its slugs, `-fast` and panel seats stay out.
+  Where upstream cuts a rule, cut the local copy that carries it as written, and keep one the port
+  rewrote into a local mechanic, such as Babysit's one-babysitter trail check.
   Plan and check-plan.mjs work per ticket: one section per ticket published to the tracker, the Arm
   the program, Tickets, Verdict and Boot recipe headings, "Land." for "Merge.", a live block of at
   least 2 lanes at the ticket head, and a `--ticket` mode for Run step 1. Keep the script, the plan.md
@@ -43,4 +52,5 @@ merge_guidance: |
     playbooks of the same names.
   - playbooks/investigation.md and session-pickup.md: research-mode's playbooks of the same names. Its
     Session pickup checks the prior trail's done claims against the real artifact, where upstream
-    trusts the trail; keep that.
+    trusts the trail; keep that. Its Investigation routes through the Routing a question trigger, which
+    keeps the how skill where upstream traces the code itself.

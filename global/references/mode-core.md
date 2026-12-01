@@ -23,7 +23,7 @@ Read the file below in `~/.claude/references/` when you reach its step:
 
 ## Every message
 
-- **First message.** Tell the user, in your own words, their goal, the problem they are solving, and, if the task ships a change, the smallest change you expect to meet it. Don't wait for confirmation. If the evidence rules out the change the user asked for, show it and stop. Restate the user's goal in each subagent brief, and open each PR body's why with it. Open each final report with it too, your final reply included, except after a fully specified one-line edit.
+- **First message.** Restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, each PR body's why, and each final report with the goal.
 - Short declarative sentences, one thought each.
 - No long-dash character. A colon only before a list.
 - Link only artifacts you produced or read this session.
