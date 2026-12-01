@@ -1,6 +1,15 @@
 repo: https://github.com/cursor/plugins
 path: pstack/skills/statechart
-commit: c742dd61706fbacc1b95f1a20b7b988cf096ce6c
+commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
 author: Lauren Tan
 license: MIT
 tags: [pstack, verification]
+merge_guidance: |
+  Copy upstream files verbatim. The only local edits are the folder-standard
+  additions: `metadata.tags` in SKILL.md, LICENSE, and agents/openai.yaml.
+  When the SKILL.md description changes, update `short_description` in
+  agents/openai.yaml to match its scope.
+  The skill's scripts sit outside this repo's `npm test` and `npm run typecheck`
+  scope. Under their own scripts/tsconfig.json, run.ts and test/cli.test.ts fail
+  typecheck upstream, and tests importing `fast-check` need its devDependency
+  installed. Leave both as upstream ships them.

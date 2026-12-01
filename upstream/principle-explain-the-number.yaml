@@ -1,6 +1,6 @@
 repo: https://github.com/cursor/plugins
 path: pstack/skills/principle-explain-the-number
-commit: c742dd61706fbacc1b95f1a20b7b988cf096ce6c
+commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
 author: Lauren Tan
 license: MIT
 tags: [pstack, principle]
