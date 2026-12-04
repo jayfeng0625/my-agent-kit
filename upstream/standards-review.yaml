@@ -11,4 +11,5 @@ merge_guidance: |
   `/setup-matt-pocock-skills` becomes `/setup-issue-tracker`.
   Keep these SKILL.md edits: pass the user's words verbatim to both sub-agents, keep
   orchestrator-derived requirements in a separate `Proposed by the orchestrator` list, report
-  intent-dependent verdicts as judgement calls, and pin uncommitted work and unchecked-out PRs.
+  intent-dependent verdicts as judgement calls, pin uncommitted work and unchecked-out PRs, and
+  keep the Standards brief's (c) check of added comments against the prose rules and the code.
