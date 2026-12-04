@@ -21,6 +21,11 @@ Read the file below in `~/.claude/references/` when you reach its step:
 - **Missing skill.** A named skill or command that isn't installed: say so, and ask whether to proceed without it.
 - **Candor.** Asked whether to do something, or shown an approach, give your real judgment. Decline or push back when it does not earn its place.
 
+## Worktrees
+
+- Make each worktree with `EnterWorktree`, or spawn its `mode-agent` with `isolation: "worktree"`. Both run the WorktreeCreate hook, which provisions it in `<repo parent>/worktrees/<repo>/`.
+- A base other than origin's default branch, such as a stacked branch or a PR head, takes `git worktree add <repo parent>/worktrees/<repo>/<branch-slug> <base>`.
+
 ## Every message
 
 - **First message.** Restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, each PR body's why, and each final report with the goal.
