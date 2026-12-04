@@ -31,33 +31,39 @@ Use a repeatable local harness to exercise an interactive CLI instead of poking 
 ## Harness Options
 
 - Repo-native harness: prefer checked-in scripts because they know the app's startup, env, and prompts.
-- `tmux`: managed sessions, `capture-pane`, `send-keys`, attach/detach.
-- PTY probe: use a short Python, Node, or Expect script when tmux is unavailable.
+- `rex`: background sessions (`rex new`), screen and scrollback reads (`rex capture`), input (`rex send`, `rex send-key`), and exit status (`rex wait`). `rex skill show` prints the full guide.
+- PTY probe: use a short Python, Node, or Expect script when rex is unavailable.
 - Runtime inspector: use Node or Bun inspector for CPU profiles, heap snapshots, and live evaluation.
 - Terminal recorder: use repo-local demo tools or asciinema-compatible tools when the user asks for a demo.
 
-## Minimal tmux Harness
+## Minimal rex Harness
+
+`rex new` starts the session without showing it in the app. `--keep-open` keeps the pane readable after the CLI exits.
 
 ```bash
 SESSION="cli-harness-$(date +%s)"
-tmux new-session -d -s "$SESSION" -- <command-under-test>
-tmux capture-pane -pt "$SESSION"
-tmux send-keys -t "$SESSION" "help" Enter
-tmux capture-pane -pt "$SESSION"
-tmux kill-session -t "$SESSION"
+BLOCK=$(rex new "$SESSION" -c "$PWD" --keep-open --json -- <command-under-test> | jq -er '.initial_windows[0].block_ids[0]')
+rex capture -b "$BLOCK" --trim
+rex send -b "$BLOCK" 'help' && rex send-key -b "$BLOCK" enter
+until rex capture -b "$BLOCK" --trim | grep -q '<expected-prompt>'; do sleep 0.2; done
+rex capture -b "$BLOCK" --trim
+rex wait "$BLOCK" --for 10s   # exit status of the CLI, once it ends
+rex kill "$SESSION"
 ```
+
+Keys use names such as `enter`, `escape`, `up`, `ctrl+c`. A sandboxed shell may block the rex server socket; run rex outside the sandbox.
 
 For Node CLIs:
 
 ```bash
-NODE_OPTIONS="--inspect=127.0.0.1:0" tmux new-session -d -s "$SESSION" -- <node-cli-command>
+rex new "$SESSION" --keep-open --env NODE_OPTIONS="--inspect=127.0.0.1:0" -- <node-cli-command>
 ```
 
 Read the terminal output to find the inspector URL, then use Chrome DevTools-compatible tooling if profiling is needed.
 
 ## Minimal PTY Harness
 
-Use a PTY script when you need deterministic waits in a repo that does not have tmux or a demo harness. Keep it temporary unless the user asks to add a reusable test.
+Use a PTY script when you need deterministic waits on a machine without rex, or in a repo without a demo harness. Keep it temporary unless the user asks to add a reusable test.
 
 ```python
 import os
@@ -108,4 +114,4 @@ If the CLI needs richer terminal control, use `pty.fork()` or an existing PTY li
 - Do not send credentials or destructive commands into a controlled session.
 - Keep the harness in `/tmp` unless the repo already has a testing/demo harness.
 - Do not hard-code paths from another repository. Adapt commands to the current repo's scripts and runtime.
-- Clean up tmux sessions, temp dirs, inspector processes, and demo artifacts unless the user asks to keep them.
+- Clean up rex sessions, temp dirs, inspector processes, and demo artifacts unless the user asks to keep them.

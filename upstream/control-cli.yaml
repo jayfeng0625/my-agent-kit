@@ -4,3 +4,8 @@ commit: f9be7aa00c2b2bf4b13562143a6918445e06b99d
 author: Eric Zakariasson
 license: MIT
 tags: [cursor-team-kit, verification]
+merge_guidance: |
+  This repo drives terminals with rex; never bring tmux back. Keep the rex text in the Harness Options
+  entry, the Minimal rex Harness section (new, capture, send, send-key, the capture poll, wait, kill, and
+  the Node inspector line with --env), the PTY fallback condition, and the cleanup guardrail. When upstream
+  changes its tmux harness, port the change to the rex equivalent (`rex skill show` lists the commands).
