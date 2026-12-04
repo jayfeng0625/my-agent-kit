@@ -8,3 +8,5 @@ merge_guidance: |
   Keep .claude/skills/ where upstream writes .cursor/skills/ in the generated skill's paths.
   Keep the Surface edit that asks the user which surface they work on, and the Isolate edit that drops
   launcher setup steps resetting a shared container, table or data directory.
+  This repo drives terminals with rex; never bring tmux back. Keep "rex/PTY harness" in Drive and
+  "PTY or rex session" in Launch, and port any new tmux mention to rex.
