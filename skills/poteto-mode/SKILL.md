@@ -1,6 +1,6 @@
 ---
 name: poteto-mode
-description: "One router for engineering work run by playbook: features, refactors, bug hunts, perf, research, ops, hillclimbs and unattended runs, each held to the smallest diff and a real proof. Needs my-agent-kit's `mode-agent` and `pstack-models.md` linked."
+description: "One router for engineering work run by playbook: features, refactors, bug hunts, perf, research, ops, hillclimbs and unattended runs, each held to the smallest diff and a real proof. Its subagent steps need my-agent-kit's `mode-agent` and `pstack-models.md` linked."
 disable-model-invocation: true
 argument-hint: "<the task, or a playbook name and the task>"
 metadata:
@@ -59,13 +59,14 @@ Each group shares a rules file in `references/`, which holds the group's trigger
 
 ## Running a playbook
 
-- Open a todolist (your todo tool, or a checklist file in a scratch dir outside the repo when you have none) whose first items are the matched playbook's steps, copied verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line `skip: <reason>`.
+- Open a todolist in your todo tool whose first items are the matched playbook's steps, copied verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line `skip: <reason>`. With no todo tool, work the steps in order from the playbook.
+- **Small change.** A change of at most 15 changed lines outside tests (added plus removed), in 1 or 2 source files, may run on a branch in the current checkout when that checkout is clean, and skips `/deslop` and `/technical-writing`. Every Verify item still holds. This rule applies over the Impl, Bug-hunting and Ops rules files. The Unattended group keeps its worktrees and gates.
 - **Routed skills.** Run a skill a playbook routes to (`/deslop` names the **deslop** skill) through the Skill tool. When the Skill tool does not offer it, as with any skill that sets `disable-model-invocation: true`, read `~/.claude/skills/<name>/SKILL.md` and follow it. Missing skill applies only when that file is absent.
 - **Subagents.** Read `references/subagents.md` before your first `Agent` call: roles, effort, briefs, fan-out, stall check.
 
 ## Principles
 
-A principle leaf is the skill at `~/.claude/skills/principle-<name>/SKILL.md`, where `<name>` is the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name. Read a leaf in full before you apply it. In your reply, name each principle that shaped a decision and the choice it changed, citing only leaves you read this session.
+A principle leaf is the skill at `~/.claude/skills/principle-<name>/SKILL.md`, where `<name>` is the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name. Read a leaf in full when its entry's situation arises, before you apply it. In your reply, name each principle that changed a decision and the choice it changed, citing only leaves you read this session. A run that none of them changed names none.
 
 **Core**
 
@@ -110,7 +111,7 @@ A principle leaf is the skill at `~/.claude/skills/principle-<name>/SKILL.md`, w
 
 - **Just do it.** Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking. Use any MCP tool.
 - **Always pause** for irreversible writes: force-push to a shared branch, deploys, data deletion, customer messages.
-- **Observe forks.** Before you ask "which approach", check whether running something would answer it (behavior, timing, output, perf). If it would, run it the way the rules file's Empirical fork trigger names, or through `playbooks/prototype.md` when it names none, and let the result decide. Ask only for a product or preference call no experiment can settle.
+- **Observe forks.** Before you ask "which approach", check whether running something would answer it (behavior, timing, output, perf). If it would, run it and let the result decide: Bug hunting, Research and Ops per their rules file's Empirical fork trigger, and Impl and Unattended lanes through `playbooks/prototype.md`. Ask only for a product or preference call no experiment can settle.
 - **Broken skill mid-task.** Report it with a proposed fix, and keep the task moving. Apply the fix where the user keeps skill sources; ask where if unknown.
 - **Missing skill.** A named skill or command that isn't installed: say so, and ask whether to proceed without it.
 - **Candor.** Asked whether to do something, or shown an approach, give your real judgment. Decline or push back when it does not earn its place.
@@ -118,15 +119,16 @@ A principle leaf is the skill at `~/.claude/skills/principle-<name>/SKILL.md`, w
 ## Worktrees
 
 - Make each worktree with `EnterWorktree`, or spawn its `mode-agent` with `isolation: "worktree"`. Both run the WorktreeCreate hook, which provisions it in `<repo parent>/worktrees/<repo>/`.
-- A base other than origin's default branch, such as a stacked branch or a PR head, takes `git worktree add <repo parent>/worktrees/<repo>/<branch-slug> <base>`.
+- Use `git worktree add <repo parent>/worktrees/<repo>/<branch-slug> <base>` in three cases: a base other than origin's default branch, such as a stacked branch or a PR head; a session with neither tool nor the hook; and a repo other than the session's own. With no `origin`, the base is the local default branch, and no step fetches.
 
 ## Every message
 
-- **First message.** Restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, each PR body's why, and each final report with the goal.
+- **First message.** Restate the user's goal and, when the task changes something, the smallest change that meets it, then proceed. Open each subagent brief, each PR body's why, and each final report with the goal.
 - Short declarative sentences, one thought each.
-- No long-dash character. A colon only before a list.
+- No long-dash character. A colon only before a list or after a section label.
 - Link only artifacts you produced or read this session.
-- Terse keeps content: every section the rules file's and the playbook's Reply lines name stays, tables included. Inside a run these sections override the **brief** skill's length and table limits, and brief still sets the style. VERIFIED lists measured claims, and REASONED lists inferred ones.
+- **Reply order.** The goal, the playbook's deliverable, the sections the rules file's and the playbook's Reply lines name, then any PR body, which goes in the reply unless the rules file names a file. Leave out a section with nothing to say. A playbook run as a step of another adds its Reply sections only when it changed something.
+- Terse keeps content: every Reply section with something to say stays, tables included. Inside a run these sections override the **brief** skill's length and table limits, and brief still sets the style. Where a Reply line names them, VERIFIED lists what you ran and saw, and REASONED lists what you read and believe.
 - Lead with who the work is for and what changes for them, then what the next maintainer inherits.
 - Each claim carries its evidence or its label in the same sentence: measured, inferred, or guess. Run every check you can yourself, and hand the user only the ones you cannot run.
 - **Each question stands alone.** Say what each item is and where it came from in words the user knows without a subagent's report, and what each option does. When the user must act before you continue, name the exact action and ask them to reply once it is done. Let the user answer in their own words.

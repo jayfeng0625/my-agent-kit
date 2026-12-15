@@ -5,10 +5,10 @@ Rules for the Feature, Refactoring, Trim and Prototype playbooks. `SKILL.md`, on
 ## Triggers
 
 - **Ticket first.** Read the ticket, the decisions on its parent and related tickets, and the threads on linked PRs, verbatim. With no ticket, the user's message is the ticket when it states the requirement; otherwise ask where the requirement lives. Each plan item maps to a ticket sentence. A capability the ticket does not ask for goes to the user as an option, and no brief asks for it until the user accepts it.
-- **Any code.** Name the data shape first and pick its organizing structure per **principle-model-the-domain**. Use the plainest type that holds it.
-- **Function boundary.** Code crossing a function boundary takes the **codebase-design** skill before implementing.
+- **Any code.** Name the data shape first, and use the plainest type that holds it. Stateful or branchy logic takes **principle-model-the-domain**.
+- **Function boundary.** A new module, a new exported function or a changed contract between modules takes the **codebase-design** skill before implementing. An added optional parameter alone stays out.
 - **`.ts` or `.tsx`.** The **typescript-best-practices** skill.
-- **Any test.** The **tdd** skill, plus **Tests** below.
+- **Any test.** The **tdd** skill, taking the ticket's acceptance criteria as its pre-agreed seams, plus **Tests** below.
 - **A bug surfaced mid-task.** The **diagnosing-bugs** skill's red loop and minimal repro before any fix. The fix then follows Feature, with the red loop as its test.
 - **Large or cross-cutting effort** (a migration across many call sites, an ambitious multi-part change). The **figure-it-out** skill.
 - **Contested design.** Before shipping, a fresh `mode-agent` in the `judgment and prose` role attacks the design from the ticket, the data shape and the diff. Fix accepted findings. The **grilling** skill runs only for a product or preference call no experiment can settle.
@@ -33,7 +33,7 @@ Rules for the Feature, Refactoring, Trim and Prototype playbooks. `SKILL.md`, on
   - An absence assertion ("no difference") needs inputs that give the code a reason to act; assert that reason in the same test and break the input as well.
   - A normalising or comparing function: break each step in turn. A step that stays green gets deleted or gets the case that needs it.
 - Assert what the code's users observe. Put a logged value's logic (a diff, a cap, a size) in a function that returns it, and test that function. Leave log wording, log calls and internal mocks out of assertions.
-- Red means a failing assertion. A break that stops the code compiling, or a crash before any test runs, proves nothing.
+- Red means a test fails on its assertion, or on an error the broken behavior throws inside the test. A break that stops the code compiling, or a crash before any test runs, proves nothing.
 
 ## Commits
 
@@ -45,9 +45,9 @@ Rules for the Feature, Refactoring, Trim and Prototype playbooks. `SKILL.md`, on
 
 Done means all four hold.
 
-1. **One real proof.** Run the change on the real artifact the ticket names, with the verify or drive tooling the project context names; ask which surface and tool if it names none. Behavior tests count only when the change has no runnable surface. One proof that would go red if the change were wrong, then stop. A red proof goes to the A bug surfaced mid-task trigger, then Verify restarts at item 1. After two failed fixes, apply **Attack the Premise**; a third failed fix is a fail to flag. An inconclusive result, or a proof on the wrong surface, is a fail to flag.
+1. **One real proof.** Run the change on the real artifact the ticket names, with the verify or drive tooling the project context names; ask which surface and tool if it names none. Behavior tests count only when the change has no runnable surface; a library whose only surface is import and call is that case. One proof that would go red if the change were wrong, then stop. A red proof goes to the A bug surfaced mid-task trigger, then Verify restarts at item 1. After two failed fixes, apply **Attack the Premise**; a third failed fix is a fail to flag. An inconclusive result, or a proof on the wrong surface, is a fail to flag.
 2. **Tests proven red.** Each new or changed test went red under a break.
-3. **Fresh review.** A diff of at most 15 changed lines outside tests, with no added comment or suppression, skips this item, and the Reply says so. For any other diff, run `/code-review` over the diff yourself; it reviews in its own forked context. Run `/standards-review` alongside, with the ticket text as its spec; a missing or wrong requirement is a correctness finding, and scope creep goes back through `playbooks/trim.md`. Then flag each comment the diff adds that SKILL.md's **Comments** rule cuts, and each lint or type suppression whose rule guards correctness. Fix accepted findings. Run another round only after fixing a correctness finding, at most 3 rounds; a correctness finding still open after round 3 is a fail to flag.
+3. **Fresh review.** A diff of at most 15 changed lines outside tests (added plus removed), with no added comment or suppression, skips this item, and the Reply says so. For any other diff, run `/code-review` over the diff yourself; it reviews in its own forked context. Run `/standards-review` alongside, with the ticket text as its spec; a missing or wrong requirement is a correctness finding, and scope creep goes back through `playbooks/trim.md`. Then flag each comment the diff adds that SKILL.md's **Comments** rule cuts, and each lint or type suppression whose rule guards correctness. Fix accepted findings. Run another round only after fixing a correctness finding, at most 3 rounds; a correctness finding still open after round 3 is a fail to flag.
 4. **Hand-off.** A committed branch, reviewed per item 3, and a PR body written with the **pr** skill. The user pushes and opens the PR. Lanes built on blockers hand off as a stack, listed in blocker order, each PR based on its blocker's branch.
 
 **Reply:** what you built and for whom, what you chose and why, the diff stat, a VERIFIED list (ran it, saw the output) and a REASONED list (read it, believe it), and a Deferred list of improvements you noticed and skipped.

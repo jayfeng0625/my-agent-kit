@@ -15,4 +15,4 @@
 7. Run `playbooks/trim.md` over the diff.
 8. Meet every item in **Verify**.
 
-**Reply:** add the throughput checkpoint, a table for any design alternatives, and open decisions.
+**Reply:** add the throughput checkpoint when step 4 wrote one, a table for any design alternatives, and open decisions.

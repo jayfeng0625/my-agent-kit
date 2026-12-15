@@ -5,7 +5,7 @@ Rules for the Investigation, Assessment, Triage, PR explanation and Session pick
 ## Triggers
 
 - **Read-only.** Research changes no tracked file. The files a routed skill writes as its output (a research file, triage's out-of-scope notes, a glossary or ADR edit during grilling) and SKILL.md's broken-skill fix are the only exceptions. The reply lists each out-of-scope note for the user to commit, and a posted comment links one only after the user pushes it. A PR checkout, a build or a test run goes in a worktree outside the repo.
-- **Routing a question.** A how question is answered by tracing the code from its entry point. A motivation question is answered from the history: the commits, PRs and tickets that introduced the code. Docs, APIs or specs outside the repo take the **research** skill. A question that spans two of them takes both, and the deliverable carries both outputs.
+- **Routing a question.** A how question is answered by tracing the code from its entry point. A motivation question is answered from the history: the commits, PRs and tickets that introduced the code. When the history is silent, answer from the code and its comments, and label the rest inferred. Docs, APIs or specs outside the repo take the **research** skill. A question that spans two of them takes both, and the deliverable carries both outputs.
 - **User-named source.** When the user names a source or a section, open the answer with what it offers for their question.
 - **Explaining code.** Reuse the names and diagrams the code already uses, and map each new term to them the first time you use it.
 - **Empirical fork.** SKILL.md's Observe forks runs here as the smallest script that shows the answer, in a scratch dir outside the repo, with its output cited.
