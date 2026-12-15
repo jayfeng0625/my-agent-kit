@@ -5,7 +5,7 @@ metadata:
   tags: [review, standards, subagents]
 ---
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Two-axis review of the changes since a fixed point the user supplies:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
@@ -20,12 +20,9 @@ The issue tracker should have been provided to you. If not, tell the user to run
 
 Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`.
 
-Two cases change the pin:
-
-- **Uncommitted work.** Diff the working tree against the merge-base: `git diff $(git merge-base <fixed-point> HEAD)`. Three-dot diffs only commits.
-- **An open PR that is not checked out.** Read `gh pr view <N> --json baseRefName,headRefOid`, run `git fetch origin pull/<N>/head`, and diff `git diff origin/<base>...<headRefOid>`.
+**An open PR that is not checked out** changes the pin: read `gh pr view <N> --json baseRefName,headRefOid`, run `git fetch origin pull/<N>/head`, and diff `git diff origin/<base>...<headRefOid>`.
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
 
@@ -70,18 +67,18 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 **Standards sub-agent prompt** should include:
 
-- The full diff command and commit list.
+- Both diff commands and the commit list.
 - The user's own words about the change, quoted verbatim, from step 2.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); (b) any baseline smell you spot: name it and quote the hunk; and (c) every comment the diff adds or rewrites that breaks a documented prose rule or states a reason the code does not bear out: quote the comment, then the rule or the code that contradicts it. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. A verdict that depends on the author's intent or on the user's request, such as an equivalent type spelling, a cast or a deliberate deviation, is a judgement call, reported with the question to ask. Under 400 words."
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); (b) any baseline smell you spot: name it and quote the hunk; and (c) every comment the diff adds or rewrites that breaks a documented prose rule or states a reason the code does not bear out: quote the comment, then the rule or the code that contradicts it. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. A verdict that depends on the author's intent or on the user's request, such as an equivalent type spelling, a cast or a deliberate deviation, is a judgement call, reported with the question to ask."
 
 **Spec sub-agent prompt** should include:
 
-- The diff command and commit list.
+- Both diff commands and the commit list.
 - The path or fetched contents of the spec.
 - The user's own words about the change, quoted verbatim, from step 2.
 - The `Proposed by the orchestrator` list, if any.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Treat each `Proposed by the orchestrator` entry as possible scope creep. Under 400 words."
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Treat each `Proposed by the orchestrator` entry as possible scope creep."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 

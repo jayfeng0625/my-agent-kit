@@ -1,6 +1,6 @@
 repo: https://github.com/mattpocock/skills
 path: skills/engineering/code-review
-commit: a496f5513d4a4cf889bc48e189e579f4b0bdf6aa
+commit: 665a2d04a818b88e57e5f535f958794134857c25
 author: Matt Pocock
 license: MIT
 tags: [mattpocock, engineering]
@@ -11,5 +11,6 @@ merge_guidance: |
   `/setup-matt-pocock-skills` becomes `/setup-issue-tracker`.
   Keep these SKILL.md edits: pass the user's words verbatim to both sub-agents, keep
   orchestrator-derived requirements in a separate `Proposed by the orchestrator` list, report
-  intent-dependent verdicts as judgement calls, pin uncommitted work and unchecked-out PRs, and
+  intent-dependent verdicts as judgement calls, pin unchecked-out PRs (upstream's
+  `git diff --merge-base` now covers uncommitted work), and
   keep the Standards brief's (c) check of added comments against the prose rules and the code.
