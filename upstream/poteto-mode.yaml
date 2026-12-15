@@ -7,49 +7,75 @@ tags: [pstack, workflow]
 extra_files:
   playbooks/plan.md: pstack/skills/poteto-mode/playbooks/multi-phase-plan.md
 merge_guidance: |
-  A local router over upstream's playbooks. SKILL.md holds the shared rules, the Principles list and
-  the playbook index; references/ holds one rules file per playbook group (impl, bug-hunting,
-  research, ops, unattended), which upstream has no file for; references/subagents.md is upstream's
-  Subagents section. `diff` shows every upstream file the port leaves out as deleted: worker.md,
-  references/bugbot-triage.md (folded into Babysit steps 4 and 7), pause-safely.md (the User stop
-  trigger), autopilot-full.md and autopilot-stack.md (run.md), visual-parity.md (the Visual parity
-  paragraph of Refactoring), authoring-a-skill.md, opening-a-pr.md, shipping.md, worktree-cleanup.md
-  and scripts/watch-pr. multi-phase-plan.md is plan.md.
-  Local playbooks with no upstream file: trim, assessment, triage, pr-explanation, and the Ops group
-  (incident, live-verification, migration, infra-change).
-  Keep these renames: `Task` is `Agent`, poteto-agent is mode-agent, "reasoning level and fast or
-  standard speed" is effort per references/subagents.md, cloud VMs are worktrees, the Project tracker
-  and store are the tracker per Ticket states and the run directory, and PR and CI subscriptions,
-  watch-pr and Origin are `gh` (or the project's forge) and the `Monitor` tool.
-  Merges, pushes and `gh` writes stay with the user and the runner per Gates, so owners rebase and
-  report. A mode-agent cannot spawn, so sub-coordinator lines drop.
-  SKILL.md's triggers are split by group: upstream's SKILL-level triggers land in the group rules
-  files, in SKILL.md's Every message (first message) and in references/subagents.md (background steer
-  and resume, effort fallback). Upstream's routed skills that are not installed here (architect,
-  swarm, arena, interrogate, how, why) stay out.
-  references/unattended.md keeps Ticket states, Roles and context, Triggers, Run directory, Gates and
-  Verify. Its Reviewer bullet's "whatever its size" is local: the Impl rules' Verify item 3 lets a
-  diff of at most 15 changed lines skip its review, and the runner spawns a reviewer for every lane head.
-  Orchestrate supervises through worker notifications and branch heads, with PR state and Monitor
-  only under the `prs` grant.
-  Autonomous run keeps its start gate, run-directory state, kept-or-reset steps and closing verifier
-  verdict, and its side branches get a verifier and a `land.sh` line.
-  Babysit drops the `check` mode (the Investigation playbook) and `background`, sends each fix
-  through a lane and Run step 7, and pushes under the `babysit` grant in Gates.
-  Upstream deleted orchestrate.md, check-plan.mjs and its test; the port keeps all three, since
-  Plan, Run step 1 and the playbook index use them. worker.md stays out: the SKILL.md path in each
-  mode-agent prompt carries it, its blocking, no-question and ready-PR rules live in Roles and context,
-  Any ask or pause and Gates, its PR shape in the pr skill, and its bar rules in global/agents/mode-agent.md.
-  Upstream's model routing lands in references/subagents.md as Claude Code names: the `hardest tasks`
-  role is retired, `fable` runs only on the user's say-so or after two `opus` xhigh runs failed, and
-  no role runs above `xhigh`. Its slugs, `-fast` and panel seats stay out.
+  Layout. Upstream keeps every rule in SKILL.md. The port splits it:
+  - SKILL.md: the playbook index, Running a playbook, Principles, Autonomy, Worktrees, Every message,
+    Comments and Code delegate report.
+  - references/subagents.md: upstream's Subagents section.
+  - references/impl.md, bug-hunting.md, research.md, ops.md, unattended.md: one rules file per playbook
+    group, holding that group's Triggers, Scope, Evidence and Verify. Upstream has no such files. A
+    change to an upstream SKILL-level trigger goes to each rules file that carries the trigger.
+  Read the upstream diff for SKILL.md and for each playbook of the same name. `diff` lists every
+  upstream file with no local file as deleted; the next two lists say where each one went.
+
+  Upstream files folded into a local file. Port a change into the named place:
+  - playbooks/multi-phase-plan.md: playbooks/plan.md (the `extra_files` entry).
+  - playbooks/autopilot-full.md and autopilot-stack.md: playbooks/run.md.
+  - playbooks/pause-safely.md: the User stop trigger in references/unattended.md.
+  - playbooks/visual-parity.md: the Visual parity paragraph of playbooks/refactoring.md.
+  - references/bugbot-triage.md: Babysit steps 4 and 7.
+  - worker.md: the SKILL.md path in each mode-agent prompt carries it. Its blocking, no-question and
+    ready-PR rules live in Roles and context, Any ask or pause and Gates in references/unattended.md,
+    its PR shape in the pr skill, and its bar rules in global/agents/mode-agent.md.
+
+  Upstream files left out. Skip their changes:
+  - playbooks/authoring-a-skill.md, opening-a-pr.md (the pr skill), shipping.md (the user lands, per
+    Gates) and worktree-cleanup.md.
+  - scripts/watch-pr, bootstrap.ts, worktree-audit.sh, package.json and bun.lock.
+
+  Local files with no upstream file. Keep them through every merge:
+  - playbooks/trim.md, assessment.md, triage.md, pr-explanation.md, incident.md,
+    live-verification.md, migration.md and infra-change.md, and scripts/break-proof.mjs.
+  - playbooks/orchestrate.md and scripts/check-plan.mjs, which upstream deleted. Plan, Run step 1 and
+    the index use them. The checker's test is .claude/checks/check-plan.test.ts.
+
+  Renames:
+  - `Task` is `Agent`, and poteto-agent is mode-agent.
+  - "Reasoning level and fast or standard speed" is effort per references/subagents.md.
+  - Cloud VMs are worktrees.
+  - The Project tracker and store are the tracker per Ticket states and the run directory.
+  - PR and CI subscriptions, watch-pr and Origin are `gh` (or the project's forge) and the `Monitor`
+    tool.
+  - Upstream's routed skills that are not installed: architect is the codebase-design skill, swarm is
+    the Fan-out rule in references/subagents.md, interrogate is the Contested design trigger in
+    references/impl.md, arena is competing sketches per playbooks/prototype.md, and why is the
+    history of the code (its commits, PR and ticket).
+
+  Models. Upstream's routing lands in references/subagents.md as Claude Code names: the `hardest
+  tasks` role is retired, `fable` runs only on the user's say-so or after two `opus` xhigh runs
+  failed, and no role runs above `xhigh`. Its slugs, `-fast` and panel seats stay out.
+
+  Unattended group:
+  - Merges, pushes and `gh` writes stay with the user and the runner per Gates, so owners rebase and
+    report. A mode-agent cannot spawn, so sub-coordinator lines drop.
+  - The Reviewer bullet's "whatever its size" is local: the Impl rules' Verify item 3 lets a diff of
+    at most 15 changed lines skip its review, and the runner spawns a reviewer for every lane head.
+  - Orchestrate supervises through worker notifications and branch heads, with PR state and Monitor
+    only under the `prs` grant.
+  - Autonomous run keeps its start gate, run-directory state, kept-or-reset steps and closing
+    verifier verdict, and its side branches get a verifier and a `land.sh` line.
+  - Babysit drops the `check` mode (the Investigation playbook) and `background`, sends each fix
+    through a lane and Run step 7, and pushes under the `babysit` grant in Gates.
+  - Plan and check-plan.mjs work per ticket: one section per ticket published to the tracker, the
+    Arm the program, Tickets, Verdict and Boot recipe headings, "Land." for "Merge.", a live block of
+    at least 2 lanes at the ticket head, and a `--ticket` mode for Run step 1. Keep the script, the
+    plan.md skeleton and the check-plan test in step.
+
+  Other playbooks:
+  - eval.md is written as the harness Hillclimb uses for a judged pass rate. Its judge runs on a
+    model no candidate used, where upstream asks for another vendor.
+  - Session pickup checks the prior trail's done claims against the real artifact, where upstream
+    trusts the trail.
+  - Investigation routes through the Routing a question trigger in references/research.md.
+
   Where upstream cuts a rule, cut the local copy that carries it as written, and keep one the port
   rewrote into a local mechanic, such as Babysit's one-babysitter trail check.
-  Plan and check-plan.mjs work per ticket: one section per ticket published to the tracker, the Arm
-  the program, Tickets, Verdict and Boot recipe headings, "Land." for "Merge.", a live block of at
-  least 2 lanes at the ticket head, and a `--ticket` mode for Run step 1. Keep the script, the plan.md
-  skeleton and the check-plan test (.claude/checks/check-plan.test.ts) in step.
-  eval.md is written as the harness Hillclimb uses for a judged pass rate, with a judge on a model no
-  candidate used where upstream asks for another vendor.
-  Session pickup checks the prior trail's done claims against the real artifact, where upstream
-  trusts the trail; keep that. Investigation routes through the Routing a question trigger.
