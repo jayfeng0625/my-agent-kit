@@ -28,7 +28,7 @@ Present the framing and tradeoffs before committing to a long run. Reversible wo
 
 Decompose into atomic, independently-landable units. Sequence riskiest-unknown-first. Scaffold and verification come before features (the **principle-foundational-thinking** skill).
 
-- Build the verification harness before the work, with the baseline captured from the pre-change state, so the check reads as "old value vs new value". When the project has no scripted way to drive the real app, build one with the **control-cli** or **control-ui** skill.
+- Build the verification harness before the work, with the baseline captured from the pre-change state, so the check reads as "old value vs new value". When the project has no scripted way to drive the real app, make one with the **create-verification-skill** skill.
 - For one-way-door design decisions, design it twice with parallel subagents, per DESIGN-IT-TWICE.md in the **codebase-design** skill. Skip it for mechanical work whose shape is already concrete. A second round over a settled design is over-engineering (the **principle-laziness-protocol** skill).
 - Decide what fans out. Parallelize only across seams, and give each worker its own worktree or branch (the **principle-separate-before-serializing-shared-state** skill). Don't over-fan. Pick each subagent's effort for the job, per the Match the effort to the job rule in `~/.claude/skills/poteto-mode/references/subagents.md`.
 - Write the designed phase list down. That list is what the human reviews.

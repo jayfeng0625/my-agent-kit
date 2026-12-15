@@ -7,7 +7,7 @@ tags: [pstack, workflow]
 merge_guidance: |
   Keep these local edits on each merge. Phase B's one-way-door bullet runs design-it-twice per
   DESIGN-IT-TWICE.md in the codebase-design skill (upstream: architect and arena, absent here),
-  and says "second round" for "second arena". Its harness bullet adds control-cli and control-ui.
+  and says "second round" for "second arena". Its harness bullet adds create-verification-skill.
   Its subagent bullet says "effort" for "reasoning level" and points to the Match the effort to
   the job rule in `~/.claude/skills/poteto-mode/references/subagents.md` (upstream: the
   Subagents section of poteto-mode). Principle references use full names (`**principle-<name>**
