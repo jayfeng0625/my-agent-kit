@@ -34,7 +34,7 @@ merge_guidance: |
 
   Local files with no upstream file. Keep them through every merge:
   - playbooks/trim.md, assessment.md, triage.md, pr-explanation.md, incident.md,
-    live-verification.md, migration.md and infra-change.md, and scripts/break-proof.mjs.
+    live-verification.md, migration.md and infra-change.md.
   - playbooks/orchestrate.md and scripts/check-plan.mjs, which upstream deleted. Plan, Run step 1 and
     the index use them. The checker's test is .claude/checks/check-plan.test.ts.
 
