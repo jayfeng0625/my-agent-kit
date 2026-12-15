@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
-const script = join(import.meta.dirname, "../../skills/impl-mode/scripts/break-proof.mjs");
+const script = join(import.meta.dirname, "../../skills/poteto-mode/scripts/break-proof.mjs");
 
 const setup = (t: TestContext, content: string) => {
   const dir = mkdtempSync(join(tmpdir(), "break-proof-"));

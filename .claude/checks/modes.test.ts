@@ -3,81 +3,82 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
-const skills = join(import.meta.dirname, "../../skills");
-const notTaskModes = new Set(["afk-mode"]);
+const skill = join(import.meta.dirname, "../../skills/poteto-mode");
 
-const taskModes = readdirSync(skills).filter(
-  (name) => name.endsWith("-mode") && !notTaskModes.has(name),
-);
-
-const read = (mode: string) => readFileSync(join(skills, mode, "SKILL.md"), "utf8").replace(/^```[\s\S]*?^```/gm, "");
+const read = (path: string) => readFileSync(join(skill, path), "utf8").replace(/^```[\s\S]*?^```/gm, "");
 
 const section = (body: string, heading: string) => body.split(/^## /m).find((part) => part.startsWith(`${heading}\n`)) ?? "";
 
-const playbookTexts = (mode: string) => {
-  const playbooks = join(skills, mode, "playbooks");
-  return readdirSync(playbooks).map((name) => readFileSync(join(playbooks, name), "utf8"));
-};
+type Group = { name: string; rules: string | undefined; playbooks: string[] };
 
-const verifyCount = (mode: string) => section(read(mode), "Verify").match(/^\d+\. /gm)?.length ?? 0;
+const groups: Group[] = section(read("SKILL.md"), "Playbooks")
+  .split(/^### /m)
+  .slice(1)
+  .map((part) => ({
+    name: part.split(" (")[0] ?? "",
+    rules: part.match(/^.*\(`(references\/[\w-]+\.md)`\)/)?.[1],
+    playbooks: [...part.matchAll(/^- \*\*.+?\*\* \(`(playbooks\/[\w-]+\.md)`\)/gm)].map((match) => match[1] ?? ""),
+  }));
+
+const verifyCount = (rules: string) => section(read(rules), "Verify").match(/^\d+\. /gm)?.length ?? 0;
 
 const numbers = (list: string) => {
   const range = list.match(/^(\d+) to (\d+)$/);
   return range ? [Number(range[1]), Number(range[2])] : [...list.matchAll(/\d+/g)].map((match) => Number(match[0]));
 };
 
-test("at least one task mode exists", () => {
-  assert.ok(taskModes.length > 0);
+const every = ["SKILL.md", ...["playbooks", "references"].flatMap((dir) => readdirSync(join(skill, dir)).map((name) => `${dir}/${name}`))];
+
+test("the index lists every playbook file exactly once", () => {
+  const indexed = groups.flatMap((group) => group.playbooks).sort();
+  assert.deepEqual(indexed, readdirSync(join(skill, "playbooks")).map((name) => `playbooks/${name}`).sort());
 });
 
-for (const mode of taskModes) {
-  const body = read(mode);
-  const texts = [body, ...playbookTexts(mode)];
+test("every path a file names exists", () => {
+  for (const file of every) {
+    for (const match of read(file).matchAll(/`((?:playbooks|references|scripts)\/[\w.-]+\.\w+)`/g)) {
+      assert.ok(existsSync(join(skill, match[1] ?? "")), `${file} names ${match[1]}`);
+    }
+  }
+});
 
-  test(`${mode} ends with ## Verify`, () => {
+test("no file names a retired mode or reference", () => {
+  for (const file of every) {
+    assert.doesNotMatch(read(file), /mode-core|mode-subagents|\b(?:impl|ops|research|bug-hunting|dark-factory)-mode\b/, file);
+  }
+});
+
+for (const group of groups) {
+  const { rules } = group;
+  if (rules === undefined) continue;
+  const body = read(rules);
+  const texts = [body, ...group.playbooks.map(read)];
+
+  test(`${rules} ends with ## Verify`, () => {
     const headings = body.match(/^## .+$/gm) ?? [];
     assert.equal(headings.at(-1), "## Verify");
   });
 
-  test(`${mode} opens by reading mode-core`, () => {
-    const paragraphs = body.replace(/^---\n[\s\S]*?\n---\n/, "").split(/\n\s*\n/);
-    const opening = paragraphs.find((paragraph) => paragraph.trim() && !paragraph.trimStart().startsWith("#"));
-    assert.match(opening ?? "", /^Read `~\/\.claude\/references\/mode-core\.md`/);
-  });
-
-  test(`${mode} names how mode-core's Observe forks runs`, () => {
-    assert.match(body, /Observe forks/);
-  });
-
-  test(`${mode} names only playbooks that exist`, () => {
-    const named = (text: string) => [...text.matchAll(/`(playbooks\/[\w-]+\.md)`/g)].map((match) => match[1] ?? "");
-    assert.ok(named(body).length > 0);
-    for (const path of texts.flatMap(named)) {
-      assert.ok(existsSync(join(skills, mode, path)), path);
-    }
-  });
-
-  test(`${mode} names only triggers it defines`, () => {
+  test(`${group.name} names only triggers its rules file defines`, () => {
     const triggers = new Set(
       [...section(body, "Triggers").matchAll(/\*\*(.+?)\*\*/g)].map((match) => (match[1] ?? "").replace(/\.$/, "")),
     );
     for (const text of texts) {
       for (const match of text.matchAll(/\bthe ((?:[\w`.'-]+ ){0,6}?[\w`.'-]+) trigger\b/g)) {
         const name = (match[1] ?? "").split(/\bthe /).at(-1) ?? "";
-        assert.ok(triggers.has(name), `"the ${name} trigger" names no trigger in ${mode}'s Triggers`);
+        assert.ok(triggers.has(name), `"the ${name} trigger" names no trigger in ${rules}`);
       }
     }
   });
 
-  test(`${mode} names only Verify items that exist`, () => {
+  test(`${group.name} names only Verify items that exist`, () => {
     const references = texts.flatMap((text) => [
-      ...[...text.matchAll(/\bitems? ([\d, and to]+?) of \*\*Verify\*\*/g)].map((match) => [mode, match]),
-      ...[...text.matchAll(/\b([a-z-]+-mode)'s Verify items? ([\d, and to]+\d)/g)].map((match) => [match[1], match]),
+      ...[...text.matchAll(/\bitems? ([\d, and to]+?) of \*\*Verify\*\*/g)].map((match) => [rules, match]),
+      ...[...text.matchAll(/\bthe Impl rules' Verify items? ([\d, and to]+\d)/gi)].map((match) => ["references/impl.md", match]),
     ]) as [string, RegExpMatchArray][];
     for (const [target, match] of references) {
-      const list = match.at(-1) ?? "";
-      for (const item of numbers(list.trim())) {
-        assert.ok(item >= 1 && item <= verifyCount(target), `"${match[0]}" in ${mode}: ${target} has ${verifyCount(target)} Verify items`);
+      for (const item of numbers((match.at(-1) ?? "").trim())) {
+        assert.ok(item >= 1 && item <= verifyCount(target), `"${match[0]}" in ${group.name}: ${target} has ${verifyCount(target)} Verify items`);
       }
     }
   });

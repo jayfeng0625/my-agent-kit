@@ -9,7 +9,7 @@ extra_files:
 merge_guidance: |
   Keep these SKILL.md edits. Step 1 spawns with `Agent` (upstream `Task`), picks the subagent's
   "effort" (upstream: "reasoning level") per the Match the effort to the job rule in
-  `~/.claude/references/mode-subagents.md` (upstream: the Subagents section of poteto-mode), and
+  `~/.claude/skills/poteto-mode/references/subagents.md` (upstream: the Subagents section of poteto-mode), and
   ends with a fallback telling the user to link `subagents/comment-sicko.md`
   into `~/.claude/agents/` when the Agent tool offers no `comment-sicko` type. Setup-pstack and
   architect are not ported: keep step 3's `/architect` sentence and step 6's "architect sketch"

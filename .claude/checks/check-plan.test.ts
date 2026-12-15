@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-const checker = join(import.meta.dirname, "../../skills/dark-factory-mode/scripts/check-plan.mjs");
+const checker = join(import.meta.dirname, "../../skills/poteto-mode/scripts/check-plan.mjs");
 const rule =
   "Tests alone are not sufficient verification. A ticket is verified only when its unit, live, and perf boxes are all checked.";
 
@@ -172,7 +172,7 @@ test("ticket mode keeps a body that opens with a horizontal rule", () => {
 });
 
 test("the Plan playbook's skeleton passes once its lane count is filled", () => {
-  const playbook = readFileSync(join(import.meta.dirname, "../../skills/dark-factory-mode/playbooks/plan.md"), "utf8");
+  const playbook = readFileSync(join(import.meta.dirname, "../../skills/poteto-mode/playbooks/plan.md"), "utf8");
   const skeleton = playbook.split("````markdown\n")[1]?.split("\n````")[0] ?? "";
   check(skeleton.replace("<N> lanes", "2 lanes"), 0);
 });
