@@ -146,7 +146,7 @@ test("diff shows local edits against the pinned commit, including nested and loc
   repo.addSkill("arena", { commit: pinned }, {
     "SKILL.md": "arena v1\n",
     "references/guide.md": "read .claude/rules\n",
-    LICENSE: "MIT License\n",
+    "agents/openai.yaml": "interface:\n",
   });
 
   const result = repo.run("diff", "arena");
@@ -154,9 +154,44 @@ test("diff shows local edits against the pinned commit, including nested and loc
 
   assert.equal(result.stderr, "");
   assert.equal(upstreamChanges.trim(), "(none)");
-  assert.match(localEdits, /^diff --git a\/LICENSE b\/LICENSE\nnew file mode/m);
+  assert.match(localEdits, /^diff --git a\/agents\/openai\.yaml b\/agents\/openai\.yaml\nnew file mode/m);
   assert.match(localEdits, /^-read \.cursor\/rules\n\+read \.claude\/rules$/m);
   assert.doesNotMatch(localEdits, /SKILL\.md/);
+  assert.equal(result.status, 0);
+});
+
+test("diff names a LICENSE added locally and leaves out its text", (t) => {
+  const { upstream, repo } = setup(t);
+  const pinned = upstream.commit({ "skills/arena/SKILL.md": "arena v1\n" });
+  repo.addSkill("arena", { commit: pinned }, {
+    "SKILL.md": "arena local\n",
+    LICENSE: "MIT License\n",
+  });
+
+  const result = repo.run("diff", "arena");
+  const { localEdits } = sections(result.stdout);
+
+  assert.equal(result.stderr, "");
+  assert.match(localEdits, /^LICENSE: added locally, text left out$/m);
+  assert.doesNotMatch(localEdits, /MIT License/);
+  assert.match(localEdits, /^-arena v1\n\+arena local$/m);
+  assert.equal(result.status, 0);
+});
+
+test("diff shows LICENSE text when upstream ships the file and the local copy differs", (t) => {
+  const { upstream, repo } = setup(t);
+  const pinned = upstream.commit({ "skills/arena/SKILL.md": "arena v1\n", "skills/arena/LICENSE": "MIT 2025\n" });
+  repo.addSkill("arena", { commit: pinned }, {
+    "SKILL.md": "arena v1\n",
+    LICENSE: "MIT 2026\n",
+  });
+
+  const result = repo.run("diff", "arena");
+  const { localEdits } = sections(result.stdout);
+
+  assert.equal(result.stderr, "");
+  assert.match(localEdits, /^-MIT 2025\n\+MIT 2026$/m);
+  assert.doesNotMatch(localEdits, /added locally/);
   assert.equal(result.status, 0);
 });
 

@@ -167,12 +167,14 @@ function fetchBlobs(skills: Skill[], blobTrees: NonNullable<Command["blobTrees"]
   }
 }
 
-function diffTrees(skill: Skill, from: string, to: string, ...options: string[]) {
-  return git(skill.clone.dir, ["diff", "--no-color", "--no-ext-diff", ...options, from, to]);
+type DiffOptions = { options?: string[]; paths?: string[] };
+
+function diffTrees(skill: Skill, from: string, to: string, { options = [], paths = [] }: DiffOptions = {}) {
+  return git(skill.clone.dir, ["diff", "--no-color", "--no-ext-diff", ...options, from, to, "--", ...paths]);
 }
 
 function countFiles(skill: Skill, from: string, to: string) {
-  const output = diffTrees(skill, from, to, "--name-only");
+  const output = diffTrees(skill, from, to, { options: ["--name-only"] });
   return output === "" ? 0 : output.split("\n").length;
 }
 
@@ -202,6 +204,20 @@ function printSection(skill: Skill, title: string, from: string | null, to: stri
   console.log(from === null || to === null ? `(${missingNote(skill)})` : diffTrees(skill, from, to) || "(none)");
 }
 
+function printLocalEdits(skill: Skill) {
+  const { pinnedTree, localTree } = skill;
+  console.log(`-- local edits (commit..skills/${skill.name})`);
+  // The license text is long, and readers who filter it out can lose changed lines with it.
+  const added = { options: ["--name-only", "--diff-filter=A"], paths: ["LICENSE"] };
+  if (diffTrees(skill, pinnedTree, localTree, added) === "") {
+    console.log(diffTrees(skill, pinnedTree, localTree) || "(none)");
+    return;
+  }
+  console.log("LICENSE: added locally, text left out");
+  const rest = diffTrees(skill, pinnedTree, localTree, { paths: [".", ":(exclude)LICENSE"] });
+  if (rest !== "") console.log(rest);
+}
+
 function printDiff(skill: Skill) {
   const { manifest } = skill;
   printSource(skill);
@@ -211,7 +227,7 @@ function printDiff(skill: Skill) {
     console.log(`merge_guidance:\n${manifest.merge_guidance.trimEnd()}`);
   }
   printSection(skill, "upstream changes (commit..head)", skill.pinnedTree, skill.headTree);
-  printSection(skill, `local edits (commit..skills/${skill.name})`, skill.pinnedTree, skill.localTree);
+  printLocalEdits(skill);
 }
 
 function printVerbatimDiff(skill: Skill) {
