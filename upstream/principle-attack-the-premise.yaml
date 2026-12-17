@@ -4,6 +4,3 @@ commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
 author: Lauren Tan
 license: MIT
 tags: [pstack, principle]
-merge_guidance: |
-  Local paragraph: a premise backing a choice gets its cheapest falsifying measurement run before the choice applies.
-  It sits after the closing "Do not start the next fix" rule.

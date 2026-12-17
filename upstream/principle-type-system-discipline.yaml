@@ -4,6 +4,3 @@ commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
 author: Lauren Tan
 license: MIT
 tags: [pstack, principle]
-merge_guidance: |
-  Local edit: list a vendor package's export indexes before hand-rolling a type over its generated types.
-  It ends the "Derive types from authoritative schemas" bullet.

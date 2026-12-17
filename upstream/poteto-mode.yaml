@@ -22,7 +22,9 @@ merge_guidance: |
   - playbooks/autopilot-full.md and autopilot-stack.md: playbooks/run.md.
   - playbooks/pause-safely.md: the User stop trigger in references/unattended.md.
   - playbooks/visual-parity.md: the Visual parity paragraph of playbooks/refactoring.md.
-  - references/bugbot-triage.md: Babysit steps 4 and 7.
+  - references/bugbot-triage.md: the decision rubric is Babysit steps 4 and 7, which list no fix
+    categories. Skip changes to its fix categories, learned patterns, "Ask by default" list and
+    candidate learnings.
   - worker.md: the SKILL.md path in each mode-agent prompt carries it. Its blocking, no-question and
     ready-PR rules live in Roles and context, Any ask or pause and Gates in references/unattended.md,
     its PR shape in the pr skill, and its bar rules in global/agents/mode-agent.md.
@@ -37,38 +39,35 @@ merge_guidance: |
     live-verification.md, migration.md and infra-change.md.
   - playbooks/orchestrate.md and scripts/check-plan.mjs, which upstream deleted. Plan, Run step 1 and
     the index use them. The checker's test is .claude/checks/check-plan.test.ts.
+  - scripts/break-proof.mjs, which the Tests rules in references/impl.md run. Its test is
+    .claude/checks/break-proof.test.ts.
 
   Renames:
   - `Task` is `Agent`, and poteto-agent is mode-agent.
-  - "Reasoning level and fast or standard speed" is effort per references/subagents.md.
-  - Cloud VMs are worktrees.
-  - The Project tracker and store are the tracker per Ticket states and the run directory.
-  - PR and CI subscriptions, watch-pr and Origin are `gh` (or the project's forge) and the `Monitor`
-    tool.
+  - "Reasoning level" is effort per references/subagents.md.
+  - Cloud agents and their VMs are worktrees.
+  - The root agent's store is the run directory.
+  - watch-pr and Origin are `gh` (or the project's forge) and the `Monitor` tool.
   - Upstream's routed skills that are not installed: architect is the codebase-design skill, swarm is
     the Fan-out rule in references/subagents.md, interrogate is the Contested design trigger in
     references/impl.md, arena is competing sketches per playbooks/prototype.md, and why is the
     history of the code (its commits, PR and ticket).
 
-  Models. Upstream's routing lands in references/subagents.md as Claude Code names: the `hardest
-  tasks` role is retired, `fable` runs only on the user's say-so or after two `opus` xhigh runs
-  failed, and no role runs above `xhigh`. Its slugs, `-fast` and panel seats stay out.
+  Models. Upstream's routing lands in references/subagents.md as Claude Code names: `fable` runs only
+  on the user's say-so or after two `opus` xhigh runs failed, and no role runs above `xhigh`. Its
+  slugs, `-fast` and panel seats stay out.
 
   Unattended group:
   - Merges, pushes and `gh` writes stay with the user and the runner per Gates, so owners rebase and
-    report. A mode-agent cannot spawn, so sub-coordinator lines drop.
+    report.
   - The Reviewer bullet's "whatever its size" is local: the Impl rules' Verify item 3 lets a diff of
     at most 15 changed lines skip its review, and the runner spawns a reviewer for every lane head.
-  - Orchestrate supervises through worker notifications and branch heads, with PR state and Monitor
-    only under the `prs` grant.
   - Autonomous run keeps its start gate, run-directory state, kept-or-reset steps and closing
     verifier verdict, and its side branches get a verifier and a `land.sh` line.
-  - Babysit drops the `check` mode (the Investigation playbook) and `background`, sends each fix
-    through a lane and Run step 7, and pushes under the `babysit` grant in Gates.
-  - Plan and check-plan.mjs work per ticket: one section per ticket published to the tracker, the
-    Arm the program, Tickets, Verdict and Boot recipe headings, "Land." for "Merge.", a live block of
-    at least 2 lanes at the ticket head, and a `--ticket` mode for Run step 1. Keep the script, the
-    plan.md skeleton and the check-plan test in step.
+  - Babysit drops the `check` mode (the Investigation playbook), sends each fix through a lane and Run
+    step 7, and pushes under the `babysit` grant in Gates.
+  - Plan and check-plan.mjs work per ticket, published to the tracker, where upstream plans per PR.
+    Change the script, the plan.md skeleton and the check-plan test together.
 
   Other playbooks:
   - eval.md is written as the harness Hillclimb uses for a judged pass rate. Its judge runs on a

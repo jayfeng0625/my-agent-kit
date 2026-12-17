@@ -4,6 +4,3 @@ commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
 author: Lauren Tan
 license: MIT
 tags: [pstack, principle]
-merge_guidance: |
-  Local edit: a verdict cites a runtime signal read from the system it names, and a pre-existing call reruns the repro on the baseline or compares one runtime signal.
-  Upstream has no headings since 43fc4fd, so the two local paragraphs sit headless between the verify paragraph and the "Script the check" paragraph.

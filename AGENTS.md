@@ -39,7 +39,7 @@ merge_guidance: |
 
 Every key except `extra_files` and `merge_guidance` is required. `extra_files` brings upstream files kept outside the skill folder, such as a subagent definition, into every comparison at their local paths. `tags` are selection labels for syncing skills from upstream, separate from the discovery tags in `SKILL.md`. Read `repo`, `path`, `commit`, and `license` from the upstream repo itself.
 
-Right after pulling a skill, run `node .claude/skills/sync-upstream/scripts/upstream-diff.ts diff <name>`. The pull is done when its local edits are only the folder-standard additions and the adaptations `merge_guidance` records.
+Right after pulling a skill, run `node .claude/skills/sync-upstream/scripts/upstream-diff.ts diff <name>`. The pull is done when its local edits are only the folder-standard additions and intended adaptations. Step 2.4 of `/sync-upstream` says which adaptations `merge_guidance` records.
 
 Merge upstream updates with `/sync-upstream`.
 

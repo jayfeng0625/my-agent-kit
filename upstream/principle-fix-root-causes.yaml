@@ -4,6 +4,3 @@ commit: 43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9
 author: Lauren Tan
 license: MIT
 tags: [pstack, principle]
-merge_guidance: |
-  Local edit: before calling a failure pre-existing, reproduce it on the baseline.
-  It follows "Reproduce first." in the first bullet.
