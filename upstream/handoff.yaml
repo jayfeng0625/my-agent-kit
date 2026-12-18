@@ -1,10 +1,6 @@
 repo: https://github.com/mattpocock/skills
 path: skills/productivity/handoff
-commit: 49dd158d1076134a641b33efb035946536778336
+commit: 665a2d04a818b88e57e5f535f958794134857c25
 author: Matt Pocock
 license: MIT
 tags: [mattpocock, productivity]
-merge_guidance: |
-  Keep the added sentence in the suggested-skills paragraph: a skill with `disable-model-invocation: true`
-  is listed apart as `/<name>`. Keep the added paragraph that tells the writer to record each durable
-  finding where the next session looks and to reference it from the handoff.

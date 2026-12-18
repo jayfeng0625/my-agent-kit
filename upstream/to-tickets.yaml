@@ -6,6 +6,3 @@ license: MIT
 tags: [mattpocock, engineering]
 merge_guidance: |
   Keep `/setup-issue-tracker` where upstream says `/setup-matt-pocock-skills`.
-  Keep the extra sentences in step 1: an issue named by a handoff or brief counts as a reference, read
-  decisions recorded on its parent and related tickets, and leave out any criterion or step that a
-  recorded user decision declined.

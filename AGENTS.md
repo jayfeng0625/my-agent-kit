@@ -8,7 +8,7 @@ The repo is public on GitHub and installs through the skills CLI (`npx skills`, 
 
 - Each skill lives at `skills/<name>/`, the layout the CLI discovers.
 - A change reaches installed copies only after it is pushed and the user runs `npx skills update`. The CLI updates GitHub-sourced installs only; a local-path install is a one-off copy.
-- `global/` holds the user's global Claude Code files, symlinked into `~/.claude/`: `CLAUDE.md`, `references/` (including `mode-core.md`, the shared rules every `-mode` skill loads, and the `mode-*.md` files it points to), `pstack-models.md` (the per-role models that pstack skills and `-mode` skills read), and `agents/` (the subagents that skills spawn by `subagent_type`: `mode-agent` lives here, and no-comments' `comment-sicko` is a link). The output rule and em-dash line in `CLAUDE.md`, and `references/read-before-implementation.md`, adapt Mari Luukkainen's lisbeth718/agent-setup; credit stays here, out of the loaded files.
+- `global/` holds the user's global Claude Code files, symlinked into `~/.claude/`: `CLAUDE.md`, `references/`, `pstack-models.md` (the per-role models that pstack skills and `poteto-mode` read), and `agents/` (the subagents that skills spawn by `subagent_type`: poteto-mode's `mode-agent` lives here, and no-comments' `comment-sicko` is a link). The output rule and em-dash line in `CLAUDE.md`, and `references/read-before-implementation.md`, adapt Mari Luukkainen's lisbeth718/agent-setup; credit stays here, out of the loaded files.
 
 ## Skill folder standard
 
@@ -18,7 +18,7 @@ Each `skills/<name>/` holds:
 - `agents/openai.yaml`, for Codex. It sets `interface.display_name` and `interface.short_description`. It sets `policy.allow_implicit_invocation: false` exactly when `SKILL.md` sets `disable-model-invocation: true`.
 - `LICENSE`, for a skill pulled from another repo: that repo's license text, so the notice ships with every install.
 
-A `-mode` skill holds method and Claude Code harness facts; project, forge and vendor specifics come from the project's loaded context (CLAUDE.md, docs/agents), and the mode asks when that context names nothing.
+`poteto-mode` is the one router skill: `SKILL.md` holds the shared rules and the playbook index, `references/` one rules file per playbook group, and `playbooks/` the steps. It holds method and Claude Code harness facts; project, forge and vendor specifics come from the project's loaded context (CLAUDE.md, docs/agents), and a playbook asks when that context names nothing.
 
 ## Upstream skills
 
@@ -39,7 +39,7 @@ merge_guidance: |
 
 Every key except `extra_files` and `merge_guidance` is required. `extra_files` brings upstream files kept outside the skill folder, such as a subagent definition, into every comparison at their local paths. `tags` are selection labels for syncing skills from upstream, separate from the discovery tags in `SKILL.md`. Read `repo`, `path`, `commit`, and `license` from the upstream repo itself.
 
-Right after pulling a skill, run `node .claude/skills/sync-upstream/scripts/upstream-diff.ts diff <name>`. The pull is done when its local edits are only the folder-standard additions and the adaptations `merge_guidance` records.
+Right after pulling a skill, run `node .claude/skills/sync-upstream/scripts/upstream-diff.ts diff <name>`. The pull is done when its local edits are only the folder-standard additions and intended adaptations. Step 2.4 of `/sync-upstream` says which adaptations `merge_guidance` records.
 
 Merge upstream updates with `/sync-upstream`.
 

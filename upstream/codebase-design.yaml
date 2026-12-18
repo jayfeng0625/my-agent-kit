@@ -4,5 +4,3 @@ commit: a496f5513d4a4cf889bc48e189e579f4b0bdf6aa
 author: Matt Pocock
 license: MIT
 tags: [mattpocock, engineering]
-merge_guidance: |
-  Local edit: the one-adapter rule covers substitution-only interfaces; an injected read stays under Accept dependencies.

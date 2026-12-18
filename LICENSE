@@ -49,7 +49,7 @@ SOFTWARE.
 
 ---
 
-global/references/mode-core.md and global/agents/mode-agent.md adapt the poteto-mode
+skills/poteto-mode and global/agents/mode-agent.md adapt the poteto-mode
 skill of https://github.com/cursor/plugins (pstack), which carries this notice:
 
 MIT License

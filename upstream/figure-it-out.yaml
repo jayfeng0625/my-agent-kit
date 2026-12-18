@@ -9,7 +9,7 @@ merge_guidance: |
   DESIGN-IT-TWICE.md in the codebase-design skill (upstream: architect and arena, absent here),
   and says "second round" for "second arena". Its harness bullet adds create-verification-skill.
   Its subagent bullet says "effort" for "reasoning level" and points to the Match the effort to
-  the job rule in `~/.claude/references/mode-subagents.md` (upstream: the
+  the job rule in `~/.claude/skills/poteto-mode/references/subagents.md` (upstream: the
   Subagents section of poteto-mode). Principle references use full names (`**principle-<name>**
   skill`) where upstream writes `**<name>** principle skill`; convert new ones the same way. The
   Start todo reads the description of each principle-* skill (upstream: poteto-mode's Principles

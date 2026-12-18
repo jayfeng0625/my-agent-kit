@@ -1,9 +1,0 @@
-repo: https://github.com/cursor/plugins
-path: pstack/skills/ketchup
-commit: 8ad8a41fe418f7c948540641cf1d8649fba99db7
-author: Lauren Tan
-license: MIT
-tags: [pstack, workflow]
-merge_guidance: |
-  Keep the `/bro` link removed (the bro skill is not ported): the voice sentence states the voice
-  directly. Keep `/visualize` removed (no such skill here): say "chart" in both places it appears.

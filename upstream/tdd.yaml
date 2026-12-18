@@ -1,9 +1,8 @@
 repo: https://github.com/mattpocock/skills
 path: skills/engineering/tdd
-commit: 49dd158d1076134a641b33efb035946536778336
+commit: 665a2d04a818b88e57e5f535f958794134857c25
 author: Matt Pocock
 license: MIT
 tags: [mattpocock, engineering]
 merge_guidance: |
   `code-review` becomes `standards-review` (see standards-review).
-  Local edits add the test-case trigger to the description and exempt stable unit or format facts from the tautology rule.

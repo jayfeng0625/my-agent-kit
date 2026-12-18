@@ -1,5 +1,0 @@
-interface:
-  display_name: "Statechart"
-  short_description: "Check a TLA+ model or a Lean 4 proof and draw it as Mermaid"
-policy:
-  allow_implicit_invocation: false

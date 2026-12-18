@@ -7,11 +7,12 @@ tags: [pstack, workflow]
 extra_files:
   subagents/comment-sicko.md: pstack/agents/comment-sicko.md
 merge_guidance: |
-  Keep these SKILL.md edits. Step 1 spawns with `Agent` (upstream `Task`), picks the subagent's
-  "effort" (upstream: "reasoning level") per the Match the effort to the job rule in
-  `~/.claude/references/mode-subagents.md` (upstream: the Subagents section of poteto-mode), and
-  ends with a fallback telling the user to link `subagents/comment-sicko.md`
-  into `~/.claude/agents/` when the Agent tool offers no `comment-sicko` type. Setup-pstack and
-  architect are not ported: keep step 3's `/architect` sentence and step 6's "architect sketch"
-  cut. subagents/comment-sicko.md tracks pstack/agents/comment-sicko.md through extra_files; keep
-  its `model: opus` and `effort: low`.
+  `Task` is `Agent`, and "reasoning level" is "effort" per the Match the effort to the job rule in
+  `~/.claude/skills/poteto-mode/references/subagents.md` (upstream: the Subagents section of poteto-mode).
+  Step 1's fallback stays: Claude Code has no `comment-sicko` type until the user links
+  `subagents/comment-sicko.md` into `~/.claude/agents/`.
+  Setup-pstack, architect and why are not ported. Keep step 3's `/architect` sentence and step 6's
+  "architect sketch" cut. Where upstream runs `/why`, in SKILL.md or comment-sicko.md, read the history
+  that introduced the code (`git log -S`, its PR and ticket).
+  subagents/comment-sicko.md tracks pstack/agents/comment-sicko.md through extra_files; keep its
+  `model: opus` and `effort: low`.

@@ -10,6 +10,6 @@ merge_guidance: |
   ~/.cursor/projects/.
   Upstream's "reasoning level" becomes "effort", and "per the Subagents section of the
   **poteto-mode** skill" becomes "per the Match the effort to the job rule in
-  `~/.claude/references/mode-subagents.md`".
+  `~/.claude/skills/poteto-mode/references/subagents.md`".
   Keep "a different model family from the one that did the work" where upstream says "another
   vendor's model": the Agent tool offers Anthropic models only.

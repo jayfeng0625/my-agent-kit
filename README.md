@@ -5,7 +5,7 @@ Agent skills, and the global Claude Code setup that goes with them.
 ## What's in the repo
 
 - `skills/`: the skills, each installable through the [skills CLI](https://github.com/vercel-labs/skills) for Claude Code, Codex, and other agents.
-- `global/`: the files that link into `~/.claude/`: `CLAUDE.md`, the shared `references/` the `-mode` skills load, `pstack-models.md` (the model per subagent role), and `agents/`.
+- `global/`: the files that link into `~/.claude/`: `CLAUDE.md`, `references/`, `pstack-models.md` (the model per subagent role), and `agents/`.
 - `upstream/`: one manifest per skill pulled from another repo, naming its source, the commit it was last merged from, and any local changes the next merge must keep.
 
 ## Install the skills
@@ -46,7 +46,7 @@ Most skills come from other repos. Each pulled skill keeps its upstream `LICENSE
 - [cursor/plugins](https://github.com/cursor/plugins): pstack skills by Lauren Tan, and cursor-team-kit skills by Eric Zakariasson.
 - [lisbeth718/agent-setup](https://github.com/lisbeth718/agent-setup), by Mari Luukkainen: the `brief` skill. The output rule and em-dash line in `global/CLAUDE.md`, and `global/references/read-before-implementation.md`, adapt the same repo.
 
-The `-mode` skills and `hillclimb` adapt pstack's poteto-mode playbooks and keep its MIT `LICENSE`, as do the mode references and `mode-agent` in `global/`. They need the global files linked, since they load `mode-core.md` and spawn `mode-agent`.
+`poteto-mode` adapts pstack's skill of the same name and keeps its MIT `LICENSE`, as does `mode-agent` in `global/`. It needs the global files linked, since it spawns `mode-agent` and reads `pstack-models.md`.
 
 ## License
 

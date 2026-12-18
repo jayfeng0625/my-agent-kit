@@ -1,9 +1,6 @@
 repo: https://github.com/mattpocock/skills
 path: skills/engineering/domain-modeling
-commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+commit: 665a2d04a818b88e57e5f535f958794134857c25
 author: Matt Pocock
 license: MIT
 tags: [mattpocock, engineering]
-merge_guidance: |
-  Keep the added SKILL.md paragraph "Check each behaviour claim already in `GLOSSARY.md`..." after the
-  code-contradiction check.
