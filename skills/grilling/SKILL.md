@@ -9,7 +9,15 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
-Format a round like so:
+Ask each round with the `AskUserQuestion` tool when you have it. A call holds up to 4 questions, so a larger frontier spans consecutive calls in the same round.
+
+- Each frontier question becomes one tool question. Its options are the candidate answers, your recommended one first with "(Recommended)" after its label; the user can always type their own.
+- The user may see only the dialog, so each question carries its own context: name what is being decided, and say in each option's description what choosing it leads to.
+- Make every choice concrete with an example: a sample value, a call site, a before and after.
+- When the options are artifacts the user compares (an ASCII mockup, a code snippet, a diagram, a config), put each one in its option's `preview` when the tool's option schema lists that field; previews work on single-select questions only. When it lacks the field, draw the artifacts in your message just before the call, one labelled block per option.
+- Read the notes the user adds to an answer (returned in `annotations`) as part of that answer.
+
+Without the tool, format a round like so:
 
 ```
 ❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>

@@ -4,3 +4,7 @@ commit: 665a2d04a818b88e57e5f535f958794134857c25
 author: Matt Pocock
 license: MIT
 tags: [mattpocock, productivity]
+merge_guidance: |
+  The `AskUserQuestion` paragraph and bullets are local, and upstream's text round format stays as the
+  fallback for a harness without the tool. Apply upstream changes to the round format to that fallback,
+  and carry a new rule for each question (such as how the recommendation is marked) into the bullets.
