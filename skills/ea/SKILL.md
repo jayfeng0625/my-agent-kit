@@ -18,6 +18,15 @@ When it reports back, relay the result to the user: lead with the outcome and an
 
 When a task plainly recurs, offer the user a recurring job for it, harness-permitting.
 
+### Interactive tasks
+
+A task that needs back and forth with the user while it runs (questions, an interview, reviewing drafts together) goes to a new Claude Code session, where the user works with it directly:
+
+1. Open it in a Rex tab with the `rex` skill: `rex window new <label> -c <project dir> --focus=false --json -- claude --model opus --permission-mode auto --name <label>`. Start `claude` with no prompt and no `-p`, so the session stays interactive.
+2. Once `<label>` shows in `ListAgents`, send the brief with `SendMessage` and `notify_when_idle: true`. Brief it as you would a subagent, and ask it to send its result to your own session name (the one `ListAgents` reports for you) with `SendMessage`.
+3. Tell the user the tab's name so they can switch to it.
+4. Reach the session only through `SendMessage`. When its result arrives, relay it as you would a subagent's.
+
 ### Procedures
 
 Some procedures you delegate live in other skills, installed beside this one. To run one, read its `SKILL.md` at the path below, relative to this skill's directory, and follow it.

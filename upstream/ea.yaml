@@ -7,3 +7,6 @@ tags: [mattpocock, in-progress]
 merge_guidance: |
   Upstream keeps ea in `skills/in-progress/`, and it was renamed from `chief-of-staff`. When status
   reports it missing upstream, look for `ea` in another category of the upstream repo and update `path`.
+  The local Interactive tasks section overrides upstream's "run interviews ... from this session" for
+  task work that needs the user: that work goes to a Rex session. The user asked to keep the upstream
+  Delegate text verbatim beside it.
