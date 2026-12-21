@@ -1,7 +1,7 @@
 ---
 name: handoff
 description: Compact the current conversation into a handoff document for another agent to pick up.
-argument-hint: "What will the next session be used for?"
+argument-hint: "[offline|session] What will the next session be used for?"
 disable-model-invocation: true
 metadata:
   tags: [handoff, context]
@@ -20,3 +20,11 @@ The handoff file is temporary, so record each durable finding where the next ses
 Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
 
 If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+
+The first word of the arguments picks the **target**, and the rest is that description:
+
+- **`offline`**, the default when the first word is neither target: save the document to the temporary directory as above.
+- **`session`**: send the document to a new Claude Code session, with no file:
+  1. Open the session in a Rex tab with the `rex` skill: `rex window new <label> -c <project dir> --json -- claude --model opus --permission-mode auto --name <label>`, where `<label>` names the next session's focus in two to four hyphenated words. Start `claude` with no prompt and no `-p`, so the session stays interactive.
+  2. Once `<label>` shows in `ListAgents`, send the document with `SendMessage`, its first line stating the task.
+  3. Tell the user the tab's name.

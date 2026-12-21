@@ -4,3 +4,6 @@ commit: 665a2d04a818b88e57e5f535f958794134857c25
 author: Matt Pocock
 license: MIT
 tags: [mattpocock, productivity]
+merge_guidance: |
+  The local target list reads the first word of the arguments as `offline` or `session`; carry upstream
+  changes to argument handling into the description that follows it. `offline` is upstream's behaviour.
